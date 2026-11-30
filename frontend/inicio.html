@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MECAUTO</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="shortcut icon" href="/frontend/img/manutencao-ico.png" type="image/x-icon">
+  <link rel="stylesheet" href="/frontend/css/inicio.css">
 </head>
 <body>
 
@@ -20,11 +21,10 @@
   <section id="diagnostico" class="etapas" hidden>
     <div class="container">
 
-      
         <div id="etapa-modelo">
           <h2>Qual é o modelo do carro?</h2>
           <label for="modelo">Informe o modelo, a motorização e o ano</label>
-          <input type="text" id="modelo" placeholder="Ex.: Gol 1.0, 2015">
+          <input type="text" id="modelo" name="carro" placeholder="Ex.: Gol 1.0, 2015">
           <button id="btn-proximo" class="btn-solid theme-primary mt-3">Próximo</button>
         </div>
 
@@ -76,6 +76,6 @@
   </footer>
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/diagnostico.js"></script>
+  <script src="/frontend/js/diagnostico.js" defer></script>
 </body>
 </html>
