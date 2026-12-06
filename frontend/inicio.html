@@ -22,16 +22,22 @@
     <div class="container">
 
         <div id="etapa-modelo">
-          <h2>Qual é o modelo do carro?</h2>
-          <label for="modelo">Informe o modelo, a motorização e o ano</label>
-          <input type="text" id="modelo" name="carro" placeholder="Ex.: Gol 1.0, 2015">
+          <h2>Qual é o carro?</h2>
+          <label for="modelo">Informe o modelo e a motorização</label>
+          <input type="text" id="modelo" name="carro" placeholder="Ex.: Gol 1.0">
           <button id="btn-proximo" class="btn-solid theme-primary mt-3">Próximo</button>
         </div>
 
-      <div id="etapa-problemas" hidden>
-        <h2>Selecione o problema apresentado</h2>
+        <div id="etapa-ano">
+          <h2>Qual o ano do carro?</h2>
+          <input type="text" id="ano" name="ano" placeholder="Coloque o ano">
+          <button id="btn-próximo" class="btn-solid theme-primary mt-3">Próximo</button>
+        </div> 
 
-        <div class="opcoes">
+      <div id="etapa-problemas" hidden>
+        <h2>O seu problema tem alguma relação com esses citados?</h2>
+
+        <div id="problemas" class="opcoes">
           <label class="opcao"><input type="radio" name="problema" value="ignicao"> Sistema de partida e Ignição</label>
           <label class="opcao"><input type="radio" name="problema" value="arrefecimento"> Arrefecimento e Superaquecimento</label>
           <label class="opcao"><input type="radio" name="problema" value="freios"> Sistema de freios e Segurança</label>
@@ -60,7 +66,8 @@
           <h5>Entre em contato conosco</h5>
           <ul class="list-unstyled">
             <li>
-               <a href="https://www.instagram.com/mecauto_21/" target="_blank" rel="noopener noreferrer">Instagram</a>
+               <a href="https://www.instagram.com/mecauto_21/" target="_blank" rel="noopener noreferrer"><br>Instagram</br></a>
+               <a href="/frontend/pages/formulario.html">Formulário</a>
             </li>
           </ul>
         </div>
