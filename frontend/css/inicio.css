@@ -1,38 +1,30 @@
-.footer {
-  background-color: #212529;
-  color: #fff;
-  padding: 2rem 0 1rem;
-  margin-top: 3rem;
-}
-
-.footer a {
-  color: #adb5bd;
-  text-decoration: none;
-}
-
-.footer a:hover {
-  color: #fff;
-}
-
-/* No celular, centraliza o texto das colunas empilhadas */
-.footer .col-12 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-
+/* ===== Geral ===== */
 [hidden] {
   display: none !important;
 }
 
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===== Etapas do diagnóstico ===== */
 .etapas {
   padding: 3rem 0;
+  text-align: center;              /* centraliza títulos, rótulos e botões */
 }
+
 .etapas select,
 .etapas input[type="text"] {
   display: block;
   width: 100%;
   max-width: 400px;
+  margin: 0 auto;                  /* centraliza o campo */
   padding: 0.6rem;
   border: 1px solid #495057;
   border-radius: 0.5rem;
@@ -43,19 +35,53 @@
   display: block;
   margin-bottom: 0.5rem;
 }
+
 .opcoes {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
+.etapas .opcoes {
+  width: fit-content;              /* o bloco fica no centro */
+  margin: 0 auto;
+  align-items: flex-start;         /* mas as opções se alinham à esquerda entre si */
+  text-align: left;
+}
+
 .opcao {
   cursor: pointer;
 }
+
 .botoes {
   display: flex;
+  justify-content: center;         /* centraliza os botões */
   gap: 0.75rem;
   margin-top: 1.5rem;
+}
+
+/* ===== Rodapé ===== */
+/* ===== Rodapé ===== */
+.footer {
+  background-color: #212529;
+  color: #fff;
+  padding: 2rem 0 1rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #fff;
+}
+/* No celular, centraliza o texto das colunas empilhadas */
+.footer .col-12 {
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
 /* Do tablet em diante, volta para a esquerda */
@@ -64,13 +90,4 @@
     text-align: left;
     margin-bottom: 0;
   }
-}
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
 }

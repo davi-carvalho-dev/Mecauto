@@ -1,0 +1,63 @@
+[hidden] {
+  display: none !important;
+}
+
+.form-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
+  margin: 2rem auto;
+}
+
+.form-contato label {
+  margin-top: 0.75rem;
+}
+
+.form-contato input[type="text"],
+.form-contato input[type="email"],
+.form-contato textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #495057;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.form-contato textarea {
+  resize: vertical;
+}
+
+.avaliacao {
+  border: 0;
+  padding: 0;
+  margin-top: 0.75rem;
+}
+
+.avaliacao legend {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.avaliacao label {
+  display: inline-block;
+  margin: 0 1rem 0.5rem 0;
+  padding: 0.25rem 0;
+}
+
+.form-contato button {
+  align-self: flex-start;
+  margin-top: 1.25rem;
+}
+.botoes-form {
+  display: flex;
+  justify-content: center;   /* troque por flex-start para alinhar à esquerda */
+  align-items: center;
+  flex-wrap: wrap;           /* no celular estreito, o segundo desce para a linha de baixo */
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.botoes-form .btn-solid {
+  margin: 0;
+  align-self: center;
+}

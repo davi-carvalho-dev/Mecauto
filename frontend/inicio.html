@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MECAUTO</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css">
-  <link rel="shortcut icon" href="/frontend/img/manutencao-ico.png" type="image/x-icon">
-  <link rel="stylesheet" href="/frontend/css/inicio.css">
+  <link rel="shortcut icon" href="img/manutencao-ico.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
 
@@ -22,25 +22,30 @@
     <div class="container">
 
         <div id="etapa-modelo">
-          <h2>Qual é o carro?</h2>
+          <h2>Veículo</h2>
           <label for="modelo">Informe o modelo e a motorização</label>
           <input type="text" id="modelo" name="carro" placeholder="Ex.: Gol 1.0">
           <button id="btn-proximo" class="btn-solid theme-primary mt-3">Próximo</button>
         </div>
 
-        <div id="etapa-ano">
-          <h2>Qual o ano do carro?</h2>
-          <input type="text" id="ano" name="ano" placeholder="Coloque o ano">
-          <button id="btn-próximo" class="btn-solid theme-primary mt-3">Próximo</button>
-        </div> 
+        <div id="etapa-ano" hidden>
+          <h2>Ano do veículo</h2>
+          <input type="text" id="ano" name="ano" inputmode="numeric" maxlength="4"
+                  placeholder="Ex.: 2015" aria-label="Ano do veículo">
+          <div class="botoes">
+            <button id="btn-voltar-ano" class="btn-outline theme-primary">Voltar</button>
+            <button id="btn-proximo-ano" class="btn-solid theme-primary">Próximo</button>
+          </div>
+        </div>
 
       <div id="etapa-problemas" hidden>
         <h2>O seu problema tem alguma relação com esses citados?</h2>
 
         <div id="problemas" class="opcoes">
-          <label class="opcao"><input type="radio" name="problema" value="ignicao"> Sistema de partida e Ignição</label>
-          <label class="opcao"><input type="radio" name="problema" value="arrefecimento"> Arrefecimento e Superaquecimento</label>
-          <label class="opcao"><input type="radio" name="problema" value="freios"> Sistema de freios e Segurança</label>
+          <label class="opcao"><input type="radio" name="problema" value="ignicao"> Partida, Ignição e elétrica</label>
+          <label class="opcao"><input type="radio" name="problema" value="arrefecimento"> Arrefecimento e óleo</label>
+          <label class="opcao"><input type="radio" name="problema" value="freios"> Freios</label>
+          <label class="opcao"><input type="radio" name="problema" value="pneus e desempenho"> Pneus e desempenho</label>
         </div>
 
         <div class="botoes">
@@ -58,31 +63,9 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="row">
-
-        <div class="col-12 md:col-4">
-          <h5>Entre em contato conosco</h5>
-          <ul class="list-unstyled">
-            <li>
-               <a href="https://www.instagram.com/mecauto_21/" target="_blank" rel="noopener noreferrer"><br>Instagram</br></a>
-               <a href="/frontend/pages/formulario.html">Formulário</a>
-            </li>
-          </ul>
-        </div>
-
-      </div> 
-
-      <hr>
-      <p class="text-center mb-1">
-        Este sistema apresenta indicações com base nos sintomas informados e não substitui a avaliação de um profissional.
-      </p>
-      <p class="text-center mb-0">&copy; 2026 MECAUTO. Todos os direitos reservados.</p>
-    </div>
-  </footer>
+  
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/js/diagnostico.js" defer></script>
+  <script src="js/diagnostico.js" defer></script>
 </body>
 </html>

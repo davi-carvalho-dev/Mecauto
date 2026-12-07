@@ -1,21 +1,28 @@
 // ===== Elementos da página =====
 const secao = document.getElementById('diagnostico');
 const etapaModelo = document.getElementById('etapa-modelo');
+const etapaAno = document.getElementById('etapa-ano');
 const etapaProblemas = document.getElementById('etapa-problemas');
 const resultado = document.getElementById('resultado');
 const modelo = document.getElementById('modelo');
+const ano = document.getElementById('ano');
 const btnIniciar = document.getElementById('btn-iniciar');
 
-// ===== Limpa os campos e deixa a etapa 1 pronta =====
+// ===== Mostra só uma etapa por vez =====
+function mostrarEtapa(etapa) {
+  [etapaModelo, etapaAno, etapaProblemas, resultado].forEach(e => e.hidden = true);
+  etapa.hidden = false;
+}
+
+// ===== Limpa os campos e volta para a etapa 1 =====
 function reiniciar() {
   modelo.value = '';
+  ano.value = '';
 
   const marcado = document.querySelector('input[name="problema"]:checked');
   if (marcado) marcado.checked = false;
 
-  resultado.hidden = true;
-  etapaProblemas.hidden = true;
-  etapaModelo.hidden = false;
+  mostrarEtapa(etapaModelo);
 }
 
 // ===== Botão "Iniciar diagnóstico" =====
@@ -26,20 +33,35 @@ btnIniciar.addEventListener('click', () => {
   secao.scrollIntoView({ behavior: 'smooth' });
 });
 
-// ===== Etapa 1 -> 2 =====
+// ===== Veículo -> Ano =====
 document.getElementById('btn-proximo').addEventListener('click', () => {
   if (!modelo.value.trim()) {
-    alert('Informe o modelo, a motorização e o ano do carro.');
+    alert('Informe o modelo e a motorização do veículo.');
     return;
   }
-  etapaModelo.hidden = true;
-  etapaProblemas.hidden = false;
+  mostrarEtapa(etapaAno);
 });
 
-// ===== Etapa 2 -> 1 =====
+// ===== Ano -> Veículo =====
+document.getElementById('btn-voltar-ano').addEventListener('click', () => {
+  mostrarEtapa(etapaModelo);
+});
+
+// ===== Ano -> Problemas =====
+document.getElementById('btn-proximo-ano').addEventListener('click', () => {
+  const valor = ano.value.trim();
+  const anoMaximo = new Date().getFullYear() + 1;
+
+  if (!/^\d{4}$/.test(valor) || Number(valor) < 1950 || Number(valor) > anoMaximo) {
+    alert(`Informe um ano válido, com 4 dígitos (entre 1950 e ${anoMaximo}).`);
+    return;
+  }
+  mostrarEtapa(etapaProblemas);
+});
+
+// ===== Problemas -> Ano =====
 document.getElementById('btn-voltar').addEventListener('click', () => {
-  etapaProblemas.hidden = true;
-  etapaModelo.hidden = false;
+  mostrarEtapa(etapaAno);
 });
 
 // ===== Envio do diagnóstico =====
@@ -51,11 +73,14 @@ document.getElementById('btn-diagnosticar').addEventListener('click', () => {
     return;
   }
 
-  const dados = { carro: modelo.value.trim(), problema: escolhido.value };
+  const dados = {
+    carro: modelo.value.trim(),
+    ano: Number(ano.value.trim()),
+    problema: escolhido.value
+  };
   console.log(dados); // depois, é aqui que enviamos ao Python
 
-  etapaProblemas.hidden = true;
-  resultado.hidden = false;
+  mostrarEtapa(resultado);
   document.getElementById('resultado-texto').textContent =
     'Em breve: o resultado do diagnóstico aparece aqui.';
 });
