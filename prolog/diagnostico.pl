@@ -139,7 +139,7 @@ resultado(Defeito, Descricao, Solucao) :-
         descricao(Defeito, Descricao),
         solucao(Defeito, Solucao)
     ->  true
-    ;   Defeito = 'nao foi identificado',
+    ;   Defeito = nao_identificado,
         Descricao = 'Nao foi possivel identificar o defeito.',
         Solucao = 'Nao existe uma descricao ou solucao disponivel.'
     ).
@@ -162,3 +162,38 @@ remover_sintoma(Sintoma) :-
 
 limpar_sintomas :-
     retractall(sintoma(_)).
+
+
+% 8. INTERFACE PARA A API (FastAPI)
+% O Python chama: swipl -q -g main_api -t halt diagnostico.pl
+% e envia os sintomas pela entrada padrao, um por linha.
+% Cada requisicao abre um processo swipl proprio, entao o estado dinamico
+% sintoma/1 nunca e compartilhado entre usuarios diferentes.
+
+% Todos os defeitos que casam com os sintomas. Se nenhum casar, devolve
+% o caso "nao_identificado" (definido em resultado/3).
+todos_resultados(Lista) :-
+    findall(r(D, Desc, Sol),
+            (   diagnostico(D),
+                descricao(D, Desc),
+                solucao(D, Sol)
+            ),
+            Encontrados),
+    (   Encontrados == []
+    ->  resultado(D, Desc, Sol),
+        Lista = [r(D, Desc, Sol)]
+    ;   Lista = Encontrados
+    ).
+
+% Le os sintomas da entrada padrao (um por linha) e imprime um defeito
+% por linha:  defeito <TAB> descricao <TAB> solucao
+main_api :-
+    read_string(user_input, _, Texto),
+    split_string(Texto, "\n", " \t\r", Partes),
+    exclude(==(""), Partes, Linhas),
+    maplist(atom_string, Sintomas, Linhas),
+    limpar_sintomas,
+    forall(member(S, Sintomas), adicionar_sintoma(S)),
+    todos_resultados(Lista),
+    forall(member(r(D, Desc, Sol), Lista),
+           format("~w\t~w\t~w~n", [D, Desc, Sol])).
