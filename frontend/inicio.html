@@ -1,92 +1,102 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MECAUTO</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="MECAUTO — sistema especialista de apoio ao diagnóstico automotivo.">
+  <title>MECAUTO | Diagnóstico automotivo</title>
   <link rel="shortcut icon" href="img/manutencao-ico.png" type="image/x-icon">
   <link rel="stylesheet" href="css/inicio.css">
+  <script src="js/diagnostico.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="inicio.html" aria-label="MECAUTO — início">
+      <span class="brand-mark">M</span><span>MECAUTO</span>
+    </a>
+    <span class="header-caption">Assistente de diagnóstico automotivo</span>
+  </header>
 
-  <main>
-    <div class="container text-center">
-      <h1 class="text-center mt-4">Bem-vindo!</h1>
-      <p class="text-center">Seu carro está com algum problema? Conte os sintomas e o sistema indica as causas mais prováveis.</p>
-      <button id="btn-iniciar" class="btn-solid theme-primary mt-5">Iniciar diagnóstico</button>
-    </div>
+  <main class="page-shell">
+    <section class="welcome" id="boas-vindas">
+      <span class="eyebrow">DIAGNÓSTICO INTELIGENTE</span>
+      <h1>Entenda o que pode estar acontecendo com seu veículo.</h1>
+      <p>Informe o veículo e os sintomas percebidos. O MECAUTO analisa as informações e apresenta possíveis causas.</p>
+      <button id="btn-iniciar" class="button button-primary" type="button">Iniciar diagnóstico <span aria-hidden="true">→</span></button>
+      <p class="welcome-note">Leva apenas alguns minutos · Não substitui a avaliação de um mecânico.</p>
+    </section>
+
+    <section id="diagnostico" class="diagnostic-panel" hidden aria-labelledby="titulo-diagnostico">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">NOVO DIAGNÓSTICO</span>
+          <h2 id="titulo-diagnostico">Vamos conhecer seu veículo</h2>
+        </div>
+        <span class="step-counter" id="contador-etapa">ETAPA 1 DE 4</span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><span id="progresso"></span></div>
+
+      <div id="mensagem-erro" class="feedback feedback-error" role="alert" hidden></div>
+
+      <section id="etapa-modelo" class="step" aria-labelledby="titulo-veiculo">
+        <h3 id="titulo-veiculo">Qual é o veículo?</h3>
+        <p class="step-description">Informe o modelo e, se possível, a motorização.</p>
+        <label for="modelo">Modelo do veículo</label>
+        <input id="modelo" name="carro" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Honda Civic 2.0" required>
+        <div class="actions actions-end">
+          <button id="btn-proximo" class="button button-primary" type="button">Continuar <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="etapa-ano" class="step" hidden aria-labelledby="titulo-ano">
+        <h3 id="titulo-ano">De que ano é o veículo?</h3>
+        <p class="step-description">Considere o ano de fabricação/modelo informado no documento.</p>
+        <label for="ano">Ano do veículo</label>
+        <input id="ano" name="ano" type="number" inputmode="numeric" min="1950" placeholder="Ex.: 2018" required>
+        <div class="actions">
+          <button id="btn-voltar-ano" class="button button-secondary" type="button">Voltar</button>
+          <button id="btn-proximo-ano" class="button button-primary" type="button">Continuar <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="etapa-problemas" class="step" hidden aria-labelledby="titulo-categoria">
+        <h3 id="titulo-categoria">Em qual área você percebe o problema?</h3>
+        <p class="step-description">Escolha a categoria que mais se aproxima do que está acontecendo.</p>
+        <div id="problemas" class="category-grid">
+          <label class="category-option"><input type="radio" name="categoria" value="ignicao"><span class="category-icon" aria-hidden="true">⚡</span><span><strong>Partida, ignição e elétrica</strong><small>Bateria, partida e funcionamento do motor</small></span></label>
+          <label class="category-option"><input type="radio" name="categoria" value="arrefecimento"><span class="category-icon" aria-hidden="true">🌡</span><span><strong>Arrefecimento e óleo</strong><small>Temperatura e lubrificação</small></span></label>
+          <label class="category-option"><input type="radio" name="categoria" value="freios"><span class="category-icon" aria-hidden="true">🛞</span><span><strong>Freios</strong><small>Ruídos e comportamento ao frear</small></span></label>
+          <label class="category-option"><input type="radio" name="categoria" value="pneus"><span class="category-icon" aria-hidden="true">🚗</span><span><strong>Pneus e desempenho</strong><small>Pressão, potência e consumo</small></span></label>
+        </div>
+        <div class="actions">
+          <button id="btn-voltar" class="button button-secondary" type="button">Voltar</button>
+          <button id="btn-escolher-sintomas" class="button button-primary" type="button">Escolher sintomas <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="etapa-sintomas" class="step" hidden aria-labelledby="titulo-sintomas">
+        <h3 id="titulo-sintomas">Quais sintomas você percebe?</h3>
+        <p class="step-description">Marque todos os sintomas que se aplicam. Selecione apenas uma opção em cada par de alternativas.</p>
+        <div id="lista-sintomas" class="symptom-list"></div>
+        <div class="actions">
+          <button id="btn-voltar-sintomas" class="button button-secondary" type="button">Voltar</button>
+          <button id="btn-diagnosticar" class="button button-primary" type="button">Analisar veículo <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="resultado" class="step result-step" hidden aria-labelledby="titulo-resultado" aria-live="polite">
+        <span class="eyebrow">ANÁLISE CONCLUÍDA</span>
+        <h3 id="titulo-resultado">Resultado do diagnóstico</h3>
+        <div id="resultado-texto"></div>
+        <button id="btn-novo" class="button button-primary" type="button">Fazer novo diagnóstico</button>
+      </section>
+    </section>
   </main>
 
-  <section id="diagnostico" class="etapas" hidden>
-    <div class="container">
-
-        <div id="etapa-modelo">
-          <h2>Veículo</h2>
-          <label for="modelo">Informe o modelo e a motorização</label>
-          <input type="text" id="modelo" name="carro" placeholder="Ex.: Gol 1.0">
-          <button id="btn-proximo" class="btn-solid theme-primary mt-3">Próximo</button>
-        </div>
-
-        <div id="etapa-ano" hidden>
-          <h2>Ano do veículo</h2>
-          <input type="text" id="ano" name="ano" inputmode="numeric" maxlength="4"
-                  placeholder="Ex.: 2015" aria-label="Ano do veículo">
-          <div class="botoes">
-            <button id="btn-voltar-ano" class="btn-outline theme-primary">Voltar</button>
-            <button id="btn-proximo-ano" class="btn-solid theme-primary">Próximo</button>
-          </div>
-        </div>
-
-      <div id="etapa-problemas" hidden>
-        <h2>O seu problema tem alguma relação com esses citados?</h2>
-
-        <div id="problemas" class="opcoes">
-          <label class="opcao"><input type="radio" name="problema" value="ignicao"> Partida, Ignição e elétrica</label>
-          <label class="opcao"><input type="radio" name="problema" value="arrefecimento"> Arrefecimento e óleo</label>
-          <label class="opcao"><input type="radio" name="problema" value="freios"> Freios</label>
-          <label class="opcao"><input type="radio" name="problema" value="pneus e desempenho"> Pneus e desempenho</label>
-        </div>
-
-        <div class="botoes">
-          <button id="btn-voltar" class="btn-outline theme-primary">Voltar</button>
-          <button id="btn-diagnosticar" class="btn-solid theme-primary">Diagnosticar</button>
-        </div>
-      </div>
-
-       <div id="resultado" hidden>
-          <h2>Resultado</h2>
-          <p id="resultado-texto"></p>
-          <button id="btn-novo" class="btn-solid theme-primary mt-3">Novo diagnóstico</button>
-        </div>
-
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-
-      <div class="footer-contato">
-        <h5>Entre em contato conosco</h5>
-        <ul class="list-unstyled">
-          <li>
-            <a href="https://www.instagram.com/mecauto_21/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </li>
-          <li>
-            <a href="pages/formulario.html">Formulário</a>
-          </li>
-        </ul>
-      </div>
-
-      <hr>
-      <p class="text-center mb-1">
-        Este sistema apresenta indicações com base nos sintomas informados e não substitui a avaliação de um profissional.
-      </p>
-      <p class="text-center mb-0">&copy; 2026 MECAUTO. Todos os direitos reservados.</p>
-    </div>
+  <footer class="site-footer">
+    <p>O MECAUTO apresenta possibilidades com base nos sintomas informados e não substitui a avaliação de um profissional qualificado.</p>
+    <p>© 2026 MECAUTO. Todos os direitos reservados.</p>
   </footer>
-
-  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/diagnostico.js" defer></script>
 </body>
 </html>

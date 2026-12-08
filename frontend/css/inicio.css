@@ -1,93 +1,96 @@
-/* ===== Geral ===== */
-[hidden] {
-  display: none !important;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+:root {
+  color-scheme: dark;
+  --bg: #0b1117;
+  --surface: #121c25;
+  --surface-raised: #182530;
+  --border: #293945;
+  --text: #edf3f6;
+  --muted: #9aabb6;
+  --accent: #43d6a2;
+  --accent-dark: #102d27;
+  --danger: #ff8b8b;
+  font-family: 'DM Sans', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  color: var(--text); background: radial-gradient(ellipse at 50% 0%, #19313a 0, var(--bg) 52%);
 }
-
-main {
-  flex: 1;
+button, input { font: inherit; }
+.site-header {
+  width: min(1120px, calc(100% - 40px)); margin: 0 auto; min-height: 78px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(154,171,182,.13);
 }
-
-/* ===== Etapas do diagnóstico ===== */
-.etapas {
-  padding: 3rem 0;
-  text-align: center;              /* centraliza títulos, rótulos e botões */
-}
-
-.etapas select,
-.etapas input[type="text"] {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;                  /* centraliza o campo */
-  padding: 0.6rem;
-  border: 1px solid #495057;
-  border-radius: 0.5rem;
-  font: inherit;
-}
-
-.etapas label[for="modelo"] {
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-.opcoes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.etapas .opcoes {
-  width: fit-content;              /* o bloco fica no centro */
-  margin: 0 auto;
-  align-items: flex-start;         /* mas as opções se alinham à esquerda entre si */
-  text-align: left;
-}
-
-.opcao {
-  cursor: pointer;
-}
-
-.botoes {
-  display: flex;
-  justify-content: center;         /* centraliza os botões */
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-/* ===== Rodapé ===== */
-/* ===== Rodapé ===== */
-.footer {
-  background-color: #212529;
-  color: #fff;
-  padding: 2rem 0 1rem;
-  margin-top: 3rem;
-  text-align: center;
-}
-
-.footer a {
-  color: #adb5bd;
-  text-decoration: none;
-}
-
-.footer a:hover {
-  color: #fff;
-}
-/* No celular, centraliza o texto das colunas empilhadas */
-.footer .col-12 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-/* Do tablet em diante, volta para a esquerda */
-@media (min-width: 768px) {
-  .footer .col-12 {
-    text-align: left;
-    margin-bottom: 0;
-  }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 800 1.05rem Manrope,sans-serif; letter-spacing: .08em; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #071711; background: var(--accent); font-size: 1.2rem; }
+.header-caption { color: var(--muted); font-size: .85rem; }
+.page-shell { flex: 1; width: min(920px, calc(100% - 40px)); margin: 0 auto; padding: 72px 0 88px; }
+.welcome { max-width: 720px; margin: 0 auto; text-align: center; padding: 56px 24px; }
+.eyebrow { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .17em; }
+h1,h2,h3 { font-family: Manrope,sans-serif; }
+.welcome h1 { max-width: 700px; margin: 20px auto 16px; font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.12; letter-spacing: -.045em; }
+.welcome > p:not(.welcome-note) { max-width: 570px; margin: 0 auto; color: var(--muted); font-size: 1.08rem; line-height: 1.75; }
+.button { min-height: 46px; border: 1px solid transparent; border-radius: 10px; padding: 0 20px; cursor: pointer; font-weight: 700; transition: transform .15s, background .15s, border-color .15s; }
+.button:hover:not(:disabled) { transform: translateY(-1px); }
+.button:focus-visible, input:focus-visible { outline: 3px solid rgba(67,214,162,.38); outline-offset: 3px; }
+.button-primary { color: #071711; background: var(--accent); }
+.button-primary:hover:not(:disabled) { background: #66e5b8; }
+.button-secondary { color: var(--text); background: transparent; border-color: var(--border); }
+.button:disabled { opacity: .6; cursor: wait; }
+.welcome .button { margin-top: 32px; min-height: 54px; padding: 0 26px; }
+.welcome-note { margin-top: 18px; color: #71838e; font-size: .8rem; }
+.diagnostic-panel { max-width: 760px; margin: 0 auto; padding: clamp(22px, 5vw, 42px); border: 1px solid var(--border); border-radius: 20px; background: rgba(18,28,37,.94); box-shadow: 0 24px 80px rgba(0,0,0,.22); }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.panel-heading h2 { margin: 8px 0 0; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.step-counter { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
+.progress-track { height: 5px; margin: 25px 0 34px; border-radius: 10px; overflow: hidden; background: #26343e; }
+.progress-track span { display: block; width: 25%; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s ease; }
+.step h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.step-description { margin: 0 0 25px; color: var(--muted); line-height: 1.6; }
+.step > label { display: block; margin: 0 0 9px; font-size: .9rem; font-weight: 600; }
+.step > input { width: 100%; min-height: 52px; padding: 0 15px; color: var(--text); border: 1px solid var(--border); border-radius: 10px; background: #0d161d; }
+.step > input::placeholder { color: #667984; }
+.actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
+.actions-end { justify-content: flex-end; }
+.category-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.category-option { display: flex; align-items: flex-start; gap: 13px; min-height: 104px; padding: 17px; border: 1px solid var(--border); border-radius: 12px; background: #0e1820; cursor: pointer; transition: border-color .15s,background .15s; }
+.category-option:has(input:checked) { border-color: var(--accent); background: var(--accent-dark); }
+.category-option input { margin: 4px 0 0; accent-color: var(--accent); }
+.category-icon { font-size: 1.35rem; }
+.category-option strong,.category-option small { display: block; }
+.category-option strong { font-size: .92rem; line-height: 1.4; }
+.category-option small { margin-top: 5px; color: var(--muted); font-size: .77rem; line-height: 1.45; }
+.symptom-list { display: grid; gap: 10px; }
+.symptom-group { padding: 15px; border: 1px solid var(--border); border-radius: 12px; background: #0e1820; }
+.symptom-group h4 { margin: 0 0 12px; color: #c8d5dc; font-size: .88rem; }
+.symptom-option { display: flex; align-items: center; gap: 10px; min-height: 36px; color: #dce6eb; font-size: .9rem; cursor: pointer; }
+.symptom-option input { width: 17px; height: 17px; accent-color: var(--accent); }
+.feedback { margin: 0 0 22px; padding: 12px 14px; border-radius: 9px; font-size: .9rem; line-height: 1.5; }
+.feedback-error { color: #ffd0d0; border: 1px solid #743e46; background: #351e25; }
+.result-step h3 { margin: 9px 0 20px; }
+.result-summary { color: var(--muted); margin: 0 0 18px; }
+.result-diagnostico { margin: 12px 0; padding: 19px; border: 1px solid var(--border); border-radius: 12px; background: #0e1820; }
+.result-diagnostico h4 { margin: 0 0 10px; color: var(--accent); font: 700 1rem Manrope,sans-serif; }
+.result-diagnostico p { margin: 8px 0 0; color: #c1cdd4; line-height: 1.65; }
+.result-label { color: var(--muted); font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.aviso-resultado { margin: 20px 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.result-status { margin: 12px 0; padding: 17px; border-radius: 12px; color: #d5e8df; background: #142c25; line-height: 1.6; }
+.site-footer { padding: 22px 20px; border-top: 1px solid rgba(154,171,182,.13); text-align: center; color: #7e909a; font-size: .76rem; line-height: 1.6; }
+.site-footer p { margin: 4px auto; max-width: 800px; }
+@media (max-width: 620px) {
+  .site-header { min-height: 66px; }
+  .header-caption { max-width: 145px; text-align: right; font-size: .72rem; }
+  .page-shell { width: min(100% - 28px, 920px); padding: 35px 0 55px; }
+  .welcome { padding: 45px 5px; }
+  .welcome h1 { font-size: 2.25rem; }
+  .diagnostic-panel { padding: 21px 17px; border-radius: 15px; }
+  .panel-heading { align-items: flex-start; flex-direction: column; }
+  .progress-track { margin: 20px 0 28px; }
+  .category-grid { grid-template-columns: 1fr; }
+  .actions { margin-top: 24px; }
+  .actions .button { flex: 1; padding: 0 12px; }
 }
